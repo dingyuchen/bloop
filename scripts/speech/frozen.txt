@@ -1,0 +1,150 @@
+I clocked 32 meters|d32
+We bottomed out at twenty seven metres|d27
+My computer read 18 meters|d18
+barely scraped nineteen meters today|d19
+We drifted down through 23 metres|d23
+I dipped to thirty one meters|d31
+We touched 26m briefly|d26
+Only made 14 meters this morning|d14
+I reckon about sixteen metres at most|d16
+We peaked around 29 meters|d29
+At the deepest point I had 21 metres|d21
+Ended up just shy of thirty meters|d30
+Max was a solid 28|d28
+my deepest was twenty two|d22
+We levelled off around 17 metres|d17
+According to my watch, 24 meters|d24
+I bounced down to 33 meters|d33
+We descended to eighteen meters|d18
+My gauge showed 25 metres|d25
+On average I ran 12 metres|a12
+13 meters was the average|a13
+I averaged about fifteen metres|a15
+Mean depth came to 11 meters|a11
+I could see maybe 9 metres|v9
+a hazy six meters of vis|v6
+We had a good 20 metres of visibility|v20
+viz barely reached four meters|v4
+You could see for 16 metres|v16
+Visibility hovered around 12m|v12
+I got ten meters viz tops|v10
+I stayed wet for 47 minutes|u47
+We squeezed in an hour and ten|u70
+My runtime came out to fifty two minutes|u52
+We surfaced after 39 minutes|u39
+I logged just under fifty minutes|u50
+We were submerged half an hour|u30
+I managed 62 mins|u62
+We lingered for forty six minutes|u46
+All told, 51 minutes underwater|u51
+I got a full hour in the water|u60
+It flew by, 42 minutes|u42
+Bottom time came to 49|u49
+We wrapped up after an hour|u60
+We spent an hour and five down there|u65
+My timer said 55 minutes|u55
+We lasted 36 minutes on that tank|u36
+It felt chilly at 19 degrees|t19
+I read twenty three degrees below|t23
+At depth it dropped to 17 degrees|t17
+The water measured 26 celsius|t26
+I had 24 degrees on my computer|t24
+Temp sat around twenty one|t21
+The sea was a balmy 28 degrees|t28
+I jumped in with 210 bar|b210
+I splashed with one ninety bar|b190
+My initial reading was two hundred and ten bar|b210
+We kicked off with 185 bar|b185
+I had 200 bar going in|b200
+I surfaced on 48 bar|f48
+I came back with sixty bar|f60
+I had 55 bar spare|f55
+I exited on 72 bar|f72
+I still had 80 bar|f80
+I started with 220 bar and finished with 65|b220|f65
+I went from 205 to 50 bar|b205|f50
+190 bar in, 70 bar out|b190|f70
+I was down 44 minutes at 22 meters|u44|d22
+we logged thirty meters for an hour|d30|u60
+I got 17 meters and 53 minutes|d17|u53
+We ran 48 minutes, 19 metres|u48|d19
+I hit 25 meters, sorry, twenty four|d24
+My max was 30 meters no actually 26|d26
+We had 7 meters vis at 24 meters|v7|d24
+We did 20 meters with visibility of 8 meters|d20|v8
+I saw 27 degrees and 15 meters of viz|t27|v15
+Back from Sail Rock! we drifted down through 23 metres|sSail Rock|d23
+Back from the Carnatic! i averaged about fifteen metres|sCarnatic|a15
+Back from Stoney Cove! all told, 51 minutes underwater|sStoney Cove|u51
+Back from Salt Pier! my initial reading was two hundred and ten bar|sSalt Pier|b210
+Back from the Thistlegorm! we had 7 meters vis at 24 meters|sSS Thistlegorm|v7|d24
+Back from Hilma Hooker! we levelled off around 17 metres|sHilma Hooker|d17
+Back from Blue Corner! we squeezed in an hour and ten|sBlue Corner|u70
+Back from Cod Hole! at depth it dropped to 17 degrees|sCod Hole|t17
+On our dive around Sail Rock, 190 bar in, 70 bar out|sSail Rock|b190|f70
+On our dive around the Carnatic, only made 14 meters this morning|sCarnatic|d14
+On our dive around Stoney Cove, a hazy six meters of vis|sStoney Cove|v6
+On our dive around Salt Pier, bottom time came to 49|sSalt Pier|u49
+On our dive around the Thistlegorm, i surfaced on 48 bar|sSS Thistlegorm|f48
+On our dive around Hilma Hooker, i clocked 32 meters|sHilma Hooker|d32
+On our dive around Blue Corner, we descended to eighteen meters|sBlue Corner|d18
+On our dive around Cod Hole, i logged just under fifty minutes|sCod Hole|u50
+Sail Rock this morning, temp sat around twenty one|sSail Rock|t21
+the Carnatic this morning, i got 17 meters and 53 minutes|sCarnatic|d17|u53
+Stoney Cove this morning, at the deepest point i had 21 metres|sStoney Cove|d21
+Salt Pier this morning, you could see for 16 metres|sSalt Pier|v16
+the Thistlegorm this morning, my timer said 55 minutes|sSS Thistlegorm|u55
+Hilma Hooker this morning, i exited on 72 bar|sHilma Hooker|f72
+Blue Corner this morning, barely scraped nineteen meters today|sBlue Corner|d19
+Cod Hole this morning, 13 meters was the average|sCod Hole|a13
+We explored Sail Rock and we lingered for forty six minutes|sSail Rock|u46
+We explored the Carnatic and i splashed with one ninety bar|sCarnatic|b190
+We explored Stoney Cove and my max was 30 meters no actually 26|sStoney Cove|d26
+We explored Salt Pier and my deepest was twenty two|sSalt Pier|d22
+We explored the Thistlegorm and i stayed wet for 47 minutes|sSS Thistlegorm|u47
+We explored Hilma Hooker and i read twenty three degrees below|sHilma Hooker|t23
+We explored Blue Corner and i went from 205 to 50 bar|sBlue Corner|b205|f50
+We explored Cod Hole and we touched 26m briefly|sCod Hole|d26
+Just got out at Sail Rock. i could see maybe 9 metres|sSail Rock|v9
+Just got out at the Carnatic. it flew by, 42 minutes|sCarnatic|u42
+Just got out at Stoney Cove. i had 200 bar going in|sStoney Cove|b200
+Just got out at Salt Pier. i saw 27 degrees and 15 meters of viz|sSalt Pier|t27|v15
+Just got out at the Thistlegorm. i bounced down to 33 meters|sSS Thistlegorm|d33
+Just got out at Hilma Hooker. we surfaced after 39 minutes|sHilma Hooker|u39
+Just got out at Blue Corner. i had 24 degrees on my computer|sBlue Corner|t24
+Just got out at Cod Hole. we logged thirty meters for an hour|sCod Hole|d30|u60
+Our first splash was Sail Rock, we peaked around 29 meters|sSail Rock|d29
+Our first splash was the Carnatic, viz barely reached four meters|sCarnatic|v4
+Our first splash was Stoney Cove, we spent an hour and five down there|sStoney Cove|u65
+Our first splash was Salt Pier, i had 55 bar spare|sSalt Pier|f55
+Our first splash was the Thistlegorm, my computer read 18 meters|sSS Thistlegorm|d18
+Our first splash was Hilma Hooker, on average i ran 12 metres|sHilma Hooker|a12
+Our first splash was Blue Corner, i managed 62 mins|sBlue Corner|u62
+Our first splash was Cod Hole, i jumped in with 210 bar|sCod Hole|b210
+Logged Sail Rock today and i hit 25 meters, sorry, twenty four|sSail Rock|d24
+Logged the Carnatic today and max was a solid 28|sCarnatic|d28
+Logged Stoney Cove today and i got ten meters viz tops|sStoney Cove|v10
+Logged Salt Pier today and it felt chilly at 19 degrees|sSalt Pier|t19
+Logged the Thistlegorm today and i started with 220 bar and finished with 65|sSS Thistlegorm|b220|f65
+Logged Hilma Hooker today and i dipped to thirty one meters|sHilma Hooker|d31
+Logged Blue Corner today and mean depth came to 11 meters|sBlue Corner|a11
+Logged Cod Hole today and i got a full hour in the water|sCod Hole|u60
+Over at Sail Rock, we kicked off with 185 bar|sSail Rock|b185
+Over at the Carnatic, we did 20 meters with visibility of 8 meters|sCarnatic|d20|v8
+Over at Stoney Cove, according to my watch, 24 meters|sStoney Cove|d24
+Over at Salt Pier, my runtime came out to fifty two minutes|sSalt Pier|u52
+Over at the Thistlegorm, the water measured 26 celsius|sSS Thistlegorm|t26
+Over at Hilma Hooker, i was down 44 minutes at 22 meters|sHilma Hooker|u44|d22
+Over at Blue Corner, i reckon about sixteen metres at most|sBlue Corner|d16
+Over at Cod Hole, we had a good 20 metres of visibility|sCod Hole|v20
+Sail Rock again today. we wrapped up after an hour|sSail Rock|u60
+the Carnatic again today. i came back with sixty bar|sCarnatic|f60
+Stoney Cove again today. we bottomed out at twenty seven metres|sStoney Cove|d27
+Salt Pier again today. my gauge showed 25 metres|sSalt Pier|d25
+the Thistlegorm again today. we were submerged half an hour|sSS Thistlegorm|u30
+Hilma Hooker again today. the sea was a balmy 28 degrees|sHilma Hooker|t28
+Blue Corner again today. we ran 48 minutes, 19 metres|sBlue Corner|u48|d19
+Cod Hole again today. ended up just shy of thirty meters|sCod Hole|d30
+We drifted along Sail Rock and visibility hovered around 12m|sSail Rock|v12
+We drifted along the Carnatic and we lasted 36 minutes on that tank|sCarnatic|u36
+We drifted along Stoney Cove and i still had 80 bar|sStoney Cove|f80

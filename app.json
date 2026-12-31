@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "bloop",
+    "slug": "bloop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dingyuchen.bloop",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "bloop listens while you describe a dive so it can fill in your log.",
+        "NSSpeechRecognitionUsageDescription": "bloop turns your spoken dive notes into text on this device."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-router",
+      "expo-sqlite"
+    ],
+    "scheme": "bloop"
+  }
+}

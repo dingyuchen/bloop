@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>bloop: three logbook concepts</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#cfdde6;color:#0b3d5c;font-family:-apple-system,system-ui,sans-serif;padding:28px;display:flex;flex-wrap:wrap;gap:36px;justify-content:center}
+section{width:372px}h2{font-size:21px;letter-spacing:-.3px}section>p{font-size:14px;line-height:20px;color:#2b5571;margin:4px 0 14px;min-height:60px}
+.phone{position:relative;width:372px;height:780px;border-radius:46px;overflow:hidden;background:#f2f7fb;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;text-align:left;cursor:pointer}
+button:focus-visible{outline:2px solid #0d7da1;outline-offset:3px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+/* form shared by A and B */
+.f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px 8px}.f button,.wide button{display:block;width:100%}
+.f small,.wide small{display:block;font-size:12px;color:#54748b}.f b{font-size:21px;font-weight:650;letter-spacing:-.3px;line-height:27px}
+.wide{margin-top:13px;display:grid;gap:11px}.wide b{font-size:16px;font-weight:600;line-height:22px}
+b.hot{color:#0d7da1}b.gone{opacity:.25}
+/* water */
+.water{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .75s cubic-bezier(.3,.8,.3,1);color:#fff;background:linear-gradient(#0f7795,#0b5877 35%,#07364f)}
+.water svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:9px;animation:w 5s linear infinite}@keyframes w{to{transform:translateX(-50%)}}
+.say{position:absolute;left:24px;right:24px;bottom:96px;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.3px}.say span{opacity:.6;transition:opacity .3s}.say span.on{opacity:1}
+.hint{position:absolute;left:24px;right:24px;bottom:34px;font-size:15px}
+.drop{position:absolute;width:26px;height:26px;border-radius:50%;background:#9fe6eb;box-shadow:inset -3px -4px 6px #5cc3cf;z-index:9;pointer-events:none}
+.undo{position:absolute;left:20px;right:20px;bottom:26px;height:50px;border-radius:25px;background:#0b3d5c;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:15px;transform:translateY(100px);transition:transform .35s;z-index:8}.undo.show{transform:none}.undo button{font-weight:700}
+/* A */
+#A .list{position:absolute;inset:50px 0 0;overflow-y:auto;padding:12px 0 120px;scrollbar-width:none}#A .list::-webkit-scrollbar{display:none}
+#A h1{font-size:32px;letter-spacing:-.6px;padding:0 24px 8px}
+#A h3{position:sticky;top:-12px;padding:20px 24px 8px;background:#f2f7fb;font-size:15px;display:flex;justify-content:space-between;padding-right:46px;z-index:2;pointer-events:none}#A h3 i{font-style:normal;font-weight:500;color:#54748b}
+#A .row{padding:11px 46px 11px 24px;border-bottom:1px solid #d5e2eb}
+#A .row>button{display:grid;grid-template-columns:1fr auto;width:100%}#A .row strong{font-size:19px;letter-spacing:-.2px}#A .row em{font-style:normal;font-size:14px;color:#34607c}#A .row strong+em{text-align:right;font-size:19px;font-weight:600;color:#0b3d5c}#A .row em+em{text-align:left}#A .row em:last-child{text-align:right}
+#A .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}#A .open .more{grid-template-rows:1fr}#A .more>div{overflow:hidden}#A .more .f{padding-top:16px}
+#A .gauge{position:absolute;right:0;top:84px;bottom:130px;width:44px;touch-action:none;cursor:ns-resize;z-index:4}
+#A .gauge i{position:absolute;right:12px;height:2px;background:#8fb0c4;border-radius:2px}#A .gauge u{position:absolute;right:12px;font-size:11px;text-decoration:none;color:#54748b;transform:translateY(-120%)}
+#A .knob{position:absolute;right:8px;width:26px;height:6px;margin-top:-3px;border-radius:3px;background:#0d7da1}#A .tag{position:absolute;right:46px;transform:translateY(-50%);background:#0b3d5c;color:#fff;border-radius:18px;padding:8px 14px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s}#A .drag .tag{opacity:1}
+.fab{position:absolute;left:24px;right:24px;bottom:26px;height:56px;border-radius:28px;background:#0b3d5c;color:#fff;font-weight:600;font-size:17px;text-align:center;z-index:3}
+/* B */
+#B .pages{position:absolute;inset:0 0 176px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#B .pages::-webkit-scrollbar{display:none}
+#B .page{flex:0 0 372px;scroll-snap-align:start;padding:62px 24px 0}#B .page h1{font-size:30px;letter-spacing:-.6px;line-height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#B .page p{color:#34607c;font-size:16px;margin:2px 0 20px}
+#B .pool{height:176px;z-index:3}#B .strip{position:absolute;inset:0;touch-action:none;cursor:ew-resize;overflow:hidden}
+#B .strip i{position:absolute;top:0;width:3px;border-radius:0 0 2px 2px;background:#7fc4d4;opacity:.55}#B .strip i.cur{background:#fff;opacity:1;width:5px;margin-left:-1px}
+#B .strip u{position:absolute;bottom:34px;font-size:12px;text-decoration:none;opacity:.85;white-space:nowrap}#B .edit{z-index:5}#B .new{position:absolute;right:20px;top:46px;height:48px;padding:0 20px;border-radius:24px;background:#fff;color:#0b3d5c;font-weight:600;font-size:16px}
+/* C */
+#C .led{position:absolute;inset:0 0 150px;overflow-y:auto;padding:62px 24px 20px;scrollbar-width:none}#C .led::-webkit-scrollbar{display:none}#C h1{font-size:32px;letter-spacing:-.6px}
+#C .cols{display:flex;gap:16px;font-size:15px;color:#54748b;padding:10px 0 8px;position:sticky;top:-62px;background:#f2f7fb;z-index:1}#C .cols button[aria-pressed=true]{color:#0b3d5c;font-weight:700;box-shadow:0 2px #0d7da1}
+#C .r{display:grid;grid-template-columns:58px 1fr auto;align-items:baseline;height:38px;font-size:16px;overflow:hidden;transition:height .4s,opacity .3s}#C .r.off{height:0;opacity:0}#C .r time{font-size:14px;color:#54748b}#C .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}#C .r b{font-size:17px}#C .r s{color:#7d97a9;font-weight:500;margin-right:8px}
+#C .r.diff{height:86px;background:#dcecf4;margin:0 -24px;padding:9px 24px;align-content:start;row-gap:9px}#C .r .act{grid-column:1/4;display:flex;gap:10px}#C .act button{height:36px;border-radius:18px;padding:0 18px;font-size:15px;font-weight:600;background:#0b3d5c;color:#fff}#C .act button+button{background:none;color:#0b3d5c}
+#C .ans{font-size:23px;line-height:29px;font-weight:650;letter-spacing:-.3px;max-height:0;overflow:hidden;transition:max-height .4s}#C .ans.show{max-height:130px;padding:6px 0 10px}#C .ans button{display:block;font-size:15px;letter-spacing:0;color:#0d7da1;font-weight:600;line-height:30px}
+#C .water{z-index:3}#C .ask{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;gap:1px;padding:0 24px}#C .ask button{font-size:16px;line-height:34px;font-weight:550}#C .say{bottom:150px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style></head><body>
+<section><h2>A. Timeline</h2><p>One list grouped by trip. Drag the gauge on the right to jump through years. A dive opens in place.</p><div class="phone" id="A"><div class="list"></div><div class="gauge"><div class="knob"></div><div class="tag"></div></div><button class="fab">Log a dive</button><div class="water edit"></div><div class="undo"></div></div></section>
+<section><h2>B. Pages</h2><p>Every dive is a full page, like a paper logbook. The water holds every dive as a line hanging to its depth. Swipe pages or drag the lines.</p><div class="phone" id="B"><div class="pages"></div><div class="water pool"><div class="strip"></div><button class="new">Log a dive</button></div><div class="water edit"></div><div class="undo"></div></div></section>
+<section><h2>C. Ask</h2><p>A compact table you talk to. Ask it a question, or tell it what to change and approve the edit. Tap a phrase to simulate speech.</p><div class="phone" id="C"><div class="led"></div><div class="water"></div></div></section>
+<script>
+const Q=(s,r=document)=>r.querySelector(s),QA=(s,r=document)=>[...r.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const wave=`<svg viewBox="0 0 400 9" preserveAspectRatio="none"><path fill="#0f7795" d="M0 9V5Q25 0 50 5T100 5T150 5T200 5T250 5T300 5T350 5T400 5V9Z"/></svg>`;
+const TRIPS=[["Palau","2026-12-24",["Ulong Channel","German Channel","Siaes Corner","New Drop Off","Blue Holes","Peleliu Wall","Turtle Cove","Blue Corner","Blue Corner"],[24,18,30,27,31,33,22,28,29],"3 mm wetsuit",5],["Bonaire","2026-08-02",["Salt Pier","Hilma Hooker","1000 Steps","Karpata","Alice in Wonderland","Oil Slick Leap","Salt Pier"],[14,30,21,27,25,19,16],"3 mm shorty",4],["Monterey","2026-04-18",["Point Lobos","Breakwater","Metridium Field"],[21,12,17],"Drysuit",13],["Raja Ampat","2025-11-05",["Cape Kri","Blue Magic","Sardine Reef","Melissa's Garden","Boo Windows","Manta Sandy","Chicken Reef","Cape Kri"],[32,28,27,22,24,16,26,35],"3 mm wetsuit",5],["Malta","2025-06-11",["Um El Faroud","Blue Hole Gozo","P29","Inland Sea","Cirkewwa Arch"],[33,29,34,26,18],"5 mm wetsuit",7],["Red Sea","2024-10-03",["Ras Mohammed","Thistlegorm","Thistlegorm","Shark Reef","Jackson Reef","Dunraven","Ras Mohammed"],[26,30,28,25,24,27,23],"5 mm wetsuit",7],["Koh Tao","2024-02-14",["Japanese Gardens","White Rock","Chumphon Pinnacle","Twins","Sail Rock","HTMS Sattakut"],[11,17,28,15,30,29],"3 mm shorty",4]];
+const SEEN=["Reef sharks, turtle","Eagle ray","Napoleon wrasse","Barracuda","Manta ray","Green turtle, octopus","Nudibranchs"],M="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");let D=[];
+for(const[place,start,sites,depths,suit,kg]of[...TRIPS].reverse())sites.forEach((site,i)=>{const d=new Date(start+"T12:00");d.setDate(d.getDate()+Math.floor(i*.65));const m=depths[i];D.push({n:D.length+1,site,place,year:d.getFullYear(),mon:M[d.getMonth()],date:d.getDate()+" "+M[d.getMonth()],time:["08:30","11:10"][i%2],depth:m,dur:62-Math.round(m*.55)+i%3,temp:{Monterey:12,Malta:20,"Red Sea":27}[place]||29,vis:place=="Monterey"?9:18+i*2%13,gas:m>24?"EAN32":"Air",p0:200,p1:50+i*7%30,kg,suit,buddy:i%3?"Kenji":"Kenji, Priya",seen:SEEN[(i+m)%7]})});
+const FD=[["depth","Max depth",v=>v+" m"],["dur","Dive time",v=>v+" min"],["gas","Gas",v=>v],["temp","Water",v=>v+" °C"],["vis","Visibility",v=>v+" m"],["kg","Weight",v=>v+" kg"],["p0","Start",v=>v+" bar"],["p1","End",v=>v+" bar"]],WD=[["suit","Suit"],["buddy","Buddies"],["seen","Seen"]];
+const SAY={depth:["It was actually 26 metres",26],dur:["Make that 51 minutes",51],gas:["We were on air","Air"],temp:["Water was 28",28],vis:["Vis was more like 15",15],kg:["I used 6 kilos",6],p0:["Started with 210",210],p1:["Came up with 40",40],suit:["5 mil wetsuit","5 mm wetsuit"],buddy:["It was Kenji and Ben","Kenji, Ben"],seen:["Reef sharks and an octopus","Reef sharks, octopus"]};
+const fmt=(k,v)=>(FD.find(f=>f[0]==k)||[,,v=>v])[2](v);
+const form=d=>`<div class="f num">${FD.map(([k,l])=>`<button data-n="${d.n}" data-k="${k}"><small>${l}</small><b>${fmt(k,d[k])}</b></button>`).join("")}</div><div class="wide">${WD.map(([k,l])=>`<button data-n="${d.n}" data-k="${k}"><small>${l}</small><b>${d[k]}</b></button>`).join("")}</div>`;
+async function speak(w,text,ms=170){const s=Q(".say",w);s.innerHTML=text.split(" ").map(x=>`<span hidden>${x} </span>`).join("");for(const x of s.children){x.hidden=false;await wait(ms)}await wait(150);QA("span",s).forEach(x=>x.className="on")}
+let busy=false;
+async function edit(ph,btn){if(busy)return;busy=true;const d=D[btn.dataset.n-1],k=btn.dataset.k,b=Q("b",btn),old=d[k],w=Q(".edit",ph),r=btn.getBoundingClientRect(),p=ph.getBoundingClientRect();
+ b.classList.add("hot");w.innerHTML=wave+'<div class="say"></div><div class="hint">Release when you’re done</div>';w.style.height=Math.min(400,Math.max(230,p.bottom-r.bottom-24))+"px";await wait(600);
+ await speak(w,SAY[k][0]);const s=Q(".say",w).getBoundingClientRect(),o=document.createElement("div");o.className="drop";ph.append(o);const x0=s.left-p.left+90,y0=s.top-p.top+6,x1=r.left-p.left+22,y1=r.top-p.top+24;
+ await o.animate([{transform:`translate(${x0}px,${y0}px) scale(.2)`},{transform:`translate(${x0+22}px,${y0-40}px) scale(1)`,offset:.35},{transform:`translate(${x1}px,${y1}px) scale(1)`,offset:.88},{transform:`translate(${x1}px,${y1}px) scale(1.7,.4)`,opacity:0}],{duration:900,easing:"ease-in-out"}).finished;o.remove();
+ const set=v=>{d[k]=v;QA(`[data-n="${d.n}"][data-k="${k}"] b`,ph).forEach(e=>e.textContent=fmt(k,v));if(ph.id=="A")head(d);else lines()};set(SAY[k][1]);await wait(350);w.style.height=0;b.classList.remove("hot");
+ const u=Q(".undo",ph);u.innerHTML=`<span>Changed from ${fmt(k,old)}</span><button>Undo</button>`;u.classList.add("show");Q("button",u).onclick=()=>{set(old);u.classList.remove("show")};clearTimeout(u.t);u.t=setTimeout(()=>u.classList.remove("show"),6000);busy=false}
+/* A */
+const A=Q("#A"),L=Q(".list",A);let html="<h1>Logbook</h1>",last="";const R=[...D].reverse();
+for(const d of R){const t=d.place+d.year;if(t!=last){html+=`<h3 data-t="${d.place}, ${d.mon} ${d.year}" data-y="${d.year}"><span>${d.place}</span><i>${d.mon} ${d.year}</i></h3>`;last=t}html+=`<div class="row num" id="a${d.n}"><button aria-expanded="false"><strong>${d.site}</strong><em class="dp">${d.depth} m</em><em>${d.date}, ${d.time}</em><em class="du">${d.dur} min</em></button><div class="more"><div>${form(d)}</div></div></div>`}
+L.innerHTML=html;const head=d=>{Q(`#a${d.n} .dp`).textContent=d.depth+" m";Q(`#a${d.n} .du`).textContent=d.dur+" min"};
+QA(".row>button",A).forEach(b=>b.onclick=()=>{const r=b.parentNode,o=r.classList.toggle("open");QA(".row.open",A).forEach(x=>x!=r&&x.classList.remove("open"));b.setAttribute("aria-expanded",o)});
+const G=Q(".gauge",A),HS=QA("h3",A);let yr="";const tops=HS.map(h=>h.offsetTop),max=()=>L.scrollHeight-L.clientHeight;HS.forEach((h,i)=>{const y=tops[i]/L.scrollHeight*100,big=h.dataset.y!=yr;yr=h.dataset.y;G.insertAdjacentHTML("beforeend",`<i style="top:${y}%;width:${big?18:9}px"></i>${big?`<u style="top:${y}%">${yr}</u>`:""}`)});
+const sync=()=>{const f=L.scrollTop/max();Q(".knob",A).style.top=Q(".tag",A).style.top=f*100+"%";let i=0;HS.forEach((h,j)=>{if(tops[j]<=L.scrollTop+60+f*560)i=j});Q(".tag",A).textContent=HS[i].dataset.t};L.onscroll=sync;sync();
+G.onpointerdown=e=>{G.setPointerCapture(e.pointerId);G.classList.add("drag");G.onpointermove(e)};G.onpointermove=e=>{if(!G.classList.contains("drag"))return;const r=G.getBoundingClientRect();L.scrollTop=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*max()};G.onpointerup=()=>G.classList.remove("drag");
+/* B */
+const B=Q("#B"),P=Q(".pages",B),S=Q(".strip",B);P.innerHTML=D.map(d=>`<div class="page"><h1>${d.site}</h1><p>${d.date} ${d.year}, ${d.time}, ${d.place}</p>${form(d)}</div>`).join("");Q(".pool",B).insertAdjacentHTML("afterbegin",wave);
+let X=[],x=0;D.forEach((d,i)=>{x+=i&&D[i-1].place!=d.place?30:11;X.push(x)});let cur=D.length-1;
+function lines(){const off=150-X[cur];let t="",h="";D.forEach((d,i)=>{const l=X[i]+off;h+=`<i class="${i==cur?"cur":""}" style="left:${l}px;height:${d.depth*2.9}px"></i>`;const k=d.place+d.year;if(k!=t){t=k;const n=D.filter(e=>e.place==d.place&&e.year==d.year).length;h+=n>5||d.place==D[cur].place?`<u style="left:${l}px">${d.place}${n>6?" "+d.year:""}</u>`:""}});S.innerHTML=h}
+P.onscroll=()=>{const i=Math.round(P.scrollLeft/372);if(i!=cur){cur=i;lines()}};const go=i=>{cur=Math.max(0,Math.min(D.length-1,i));P.style.scrollSnapType="none";P.scrollLeft=cur*372;P.style.scrollSnapType="";lines()};
+let sx=null,s0;S.onpointerdown=e=>{sx=e.clientX;s0=X[cur];S.setPointerCapture(e.pointerId)};S.onpointermove=e=>{if(sx==null)return;const t=s0-(e.clientX-sx);let b=0;X.forEach((v,i)=>{if(Math.abs(v-t)<Math.abs(X[b]-t))b=i});if(b!=cur)go(b)};S.onpointerup=()=>sx=null;go(cur);
+for(const ph of[A,B])ph.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)edit(ph,b)});
+/* C */
+const C=Q("#C"),E=Q(".led",C),W=Q(".water",C);let col="depth";const CO=[["depth","Depth"],["dur","Time"],["kg","Weight"],["gas","Gas"]];
+E.innerHTML=`<h1>Logbook</h1><div class="cols">${CO.map(c=>`<button data-c="${c[0]}">${c[1]}</button>`).join("")}</div><div class="ans"></div>${R.map(d=>`<div class="r num" id="c${d.n}"><time>${d.date}</time><span>${d.site}</span><b></b></div>`).join("")}`;
+const paint=()=>{QA(".cols button",C).forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==col));D.forEach(d=>Q(`#c${d.n} b`).textContent=fmt(col,d[col]))};QA(".cols button",C).forEach(b=>b.onclick=()=>{col=b.dataset.c;paint()});paint();
+const ans=Q(".ans",C),only=f=>D.forEach(d=>Q("#c"+d.n).classList.toggle("off",!f(d))),clear=()=>{only(()=>true);ans.classList.remove("show");col="depth";paint()};
+const say=(t,c,f)=>{col=c;paint();only(f);ans.innerHTML=`${t}<button>Show all dives</button>`;ans.classList.add("show");Q("button",ans).onclick=clear;E.scrollTop=0};
+const ASK=[["How much weight do I use in a 3 mm?",()=>say("4 to 5 kg, over "+D.filter(d=>d.suit.startsWith("3 mm")).length+" dives","kg",d=>d.suit.startsWith("3 mm"))],["Show dives deeper than 30 metres",()=>say(D.filter(d=>d.depth>30).length+" dives deeper than 30 m","depth",d=>d.depth>30)],["My last dive was 31 metres, not 29",()=>{clear();E.scrollTop=0;const d=R[0],r=Q("#c"+d.n);r.classList.add("diff");Q("b",r).innerHTML=`<s>${d.depth} m</s>31 m`;r.insertAdjacentHTML("beforeend",'<div class="act"><button>Change it</button><button>Keep 29 m</button></div>');const end=()=>{r.classList.remove("diff");Q(".act",r).remove();paint()};const[a,b]=QA(".act button",r);a.onclick=()=>{d.depth=31;end()};b.onclick=end}]];
+W.innerHTML=wave+'<div class="say"></div><div class="ask"></div>';W.style.height="150px";Q(".ask",W).innerHTML=ASK.map(a=>`<button>“${a[0]}”</button>`).join("");
+async function ask(i){if(busy||Q(".diff",C))return;busy=true;W.style.height="330px";await wait(500);await speak(W,ASK[i][0],130);await wait(350);W.style.height="150px";Q(".say",W).innerHTML="";ASK[i][1]();busy=false}QA(".ask button",C).forEach((b,i)=>b.onclick=()=>ask(i));
+/* ?shot=1|2 freezes useful states for review */
+const shot=new URLSearchParams(location.search).get("shot");if(shot=="1"){L.scrollTop=560;sync();G.classList.add("drag");go(D.length-9);ASK[0][1]()}
+if(shot=="2"){Q("#a"+(D.length-1)+">button").click();setTimeout(()=>edit(B,Q(`#B [data-n="${cur+1}"][data-k="depth"]`)),50);ASK[2][1]()}
+</script></body></html>

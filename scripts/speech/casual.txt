@@ -1,0 +1,120 @@
+this morning we did the thistlegorm|sSS Thistlegorm
+it was the carnatic|sCarnatic
+we did sail rock|sSail Rock
+ended up diving at stoney cove|sStoney Cove
+i dove cod hole|sCod Hole
+we went diving at blue corner|sBlue Corner
+our dive was at salt pier|sSalt Pier
+we dived in bunaken|lBunaken
+dive two was the hilma hooker|sHilma Hooker
+just did the carnatic|sCarnatic
+saw a huge potato cod in the shallows|mPotato cod
+there was an oceanic whitetip in the blue|mOceanic whitetip
+we spotted a turtle|mTurtle
+i saw some dolphins|mDolphins
+a baby shark|mShark
+loads of nudibranchs|mNudibranchs
+we encountered a manta ray|mManta ray
+saw an octopus under a ledge|mOctopus
+there were two eagle rays|mEagle rays
+swam with a whale shark|mWhale shark
+it was seven degrees in the water|t7
+water temperature was eighteen|t18
+water was twenty three degrees|t23
+temp twenty celsius|t20
+water temp around sixteen degrees|t16
+visibility about ten meters|v10
+we had eight meters visibility|v8
+viz was poor five metres|v5
+i could see for fifteen meters|v15
+six meters visibility|v6
+okay max depth twenty four meters|d24
+we went to twenty metres|d20
+down to nineteen meters|d19
+i got down to thirty meters|d30
+we were fifteen meters deep|d15
+max depth twenty meters actually eighteen|d18
+depth was twenty six meters sorry twenty five|d25
+i reached a max depth of twelve meters|d12
+we hit twenty meters deep|d20
+average depth about eleven meters|a11
+forty minutes underwater|u40
+we stayed down for fifty minutes|u50
+dive time an hour|u60
+bottom time forty two|u42
+the dive lasted an hour and ten minutes|u70
+i was under for thirty minutes|u30
+we spent thirty five minutes underwater|u35
+total time was forty three minutes|u43
+fifty minutes total|u50
+underwater for forty one minutes|u41
+i wore six kilos|w6
+eight kilos of lead|w8
+weights were ten kilograms|w10
+i used five kilos of weights|w5
+on nitrox thirty two|o32
+breathing air|o21
+i wore a dry suit|edry suit
+started on two hundred bar|b200
+surfaced with fifty bar|f50
+sixty bar left|f60
+okay so dive two was at sail rock near koh tao|sSail Rock|lKoh Tao
+we went out to the great barrier reef and dived cod hole|sCod Hole|lGreat Barrier Reef
+dived with Ana in the Red Sea at Elphinstone|sElphinstone Reef|lRed Sea|pAna
+night dive on the house reef in Bunaken|lBunaken|ynight
+today was stoney cove|sStoney Cove|r2026-12-31
+we dove salt pier in bonaire|sSalt Pier|lBonaire
+yesterday we did sail rock|r2026-12-30|sSail Rock
+i dived the carnatic in egypt|sCarnatic|lEgypt
+we dove blue corner in palau|sBlue Corner|lPalau
+we dove cod hole with Ben|sCod Hole|pBen
+down to thirty meters for forty two minutes|d30|u42
+we went to eighteen metres for fifty minutes|d18|u50
+max depth twenty meters dive time forty minutes|d20|u40
+i was down for forty minutes max depth fifteen meters|d15|u40
+down to ten meters for an hour|d10|u60
+okay max depth twenty four meters no actually max depth was twenty six and bottom time forty|d26|u40
+we got down to twenty two meters for forty minutes|d22|u40
+twenty meters deep for fifty minutes|d20|u50
+depth twelve meters, thirty minutes|d12|u30
+we dived for fifty minutes and max depth was twenty metres|u50|d20
+max depth thirty meters average depth sixteen meters|d30|a16
+average depth ten meters and max depth nineteen meters|a10|d19
+visibility ten meters max depth twenty meters|v10|d20
+down to fourteen metres and visibility was six metres|d14|v6
+max twenty meters and vis five meters|d20|v5
+depth twenty meters water twenty degrees|d20|t20
+water temperature twelve degrees and vis eight meters|t12|v8
+visibility was good fifteen meters and water temp twenty four|v15|t24
+water was nineteen degrees and visibility around ten metres|t19|v10
+average depth eight meters bottom time forty minutes|a8|u40
+dry suit twelve kilos|edry suit|w12
+wetsuit six kilos|ewetsuit|w6
+i wore a dry suit and ten kilos|edry suit|w10
+shorty, two kilos of lead|eshorty|w2
+nitrox thirty two, dry suit|o32|edry suit
+air, wetsuit|o21|ewetsuit
+i used a wetsuit and eight kilos|ewetsuit|w8
+drysuit, eleven kilograms|edrysuit|w11
+nitrox thirty six, weights four kilos|o36|w4
+five mm wetsuit six kilos|e5 mm wetsuit|w6
+started with two hundred bar ended with fifty bar|b200|f50
+i started on two hundred ten bar and finished on seventy bar|b210|f70
+start pressure two hundred bar end pressure sixty bar|b200|f60
+we started at one hundred eighty bar and came up with forty bar|b180|f40
+two hundred bar at the start and finished at eighty bar|b200|f80
+started with two hundred bar and saw a shark|b200|mShark
+came up with sixty bar and visibility was five meters|f60|v5
+max depth eighteen meters and ended on fifty bar|d18|f50
+bottom time fifty and saw a turtle|u50|mTurtle
+dive time forty minutes and water temp eighteen|u40|t18
+we saw a turtle and a shark|mTurtle|mShark
+spotted a potato cod and two barracudas|mPotato cod|mBarracudas
+there was a manta ray and an eagle ray|mManta ray|mEagle ray
+i saw dolphins and turtles|mDolphins|mTurtles
+we saw a green turtle and an octopus|mGreen turtle|mOctopus
+yesterday i saw a whale shark|r2026-12-30|mWhale shark
+today we went to twenty meters|r2026-12-31|d20
+we saw a turtle and vis was ten meters|mTurtle|v10
+i went to sixteen meters and saw a moray eel|d16|mMoray eel
+we were underwater for fifty minutes and saw a huge potato cod|u50|mPotato cod
