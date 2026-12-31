@@ -1,5 +1,5 @@
 import type { Dive } from '../capture/contracts';
-import { diveDay, sortKey } from '../storage/row.ts';
+import { diveDay, shown, sortKey } from '../storage/row.ts';
 
 import type { Suggestions } from '../sites/mention';
 
@@ -41,8 +41,10 @@ export function trips(dives: Dive[]) {
   const groups: Dive[][] = [];
   for (const dive of [...dives].reverse()) {
     const last = groups.at(-1)?.at(-1);
-    if (!last || !dive.fields.location ||
-      last.fields.location?.trim().toLowerCase() !== dive.fields.location.trim().toLowerCase() ||
+    const location=shown(dive).location?.trim();
+    if (!last || !location ||
+      shown(last).location?.trim().toLowerCase() !== location.toLowerCase() ||
+      Boolean(diveDay(last)) !== Boolean(diveDay(dive)) ||
       Date.parse(diveDay(last)) - Date.parse(diveDay(dive)) > 4 * 86400000)
       groups.push([]);
     groups[groups.length-1].push(dive);
@@ -61,4 +63,8 @@ export function queue() {
 
 export function change(dive: Dive, fields: Dive['fields']) {
   return { ...dive, fields: {...dive.fields, ...fields}, updatedAt: new Date().toISOString() };
+}
+
+export function tripFor(dives: Dive[], id: string) {
+  return trips(ordered(dives)).find(group => group.some(d => d.id === id))?.reverse() ?? [];
 }

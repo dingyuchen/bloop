@@ -1,3 +1,4 @@
+import { shown } from '../storage/row.ts';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, AccessibilityInfo, AppState, Pressable, Text, useWindowDimensions } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -106,8 +107,8 @@ export function useVoice(commit:(d:Dive,f:FieldId,v:DiveDraft[FieldId],location?
         if(session.current) session.current.settled=true;
         const text = [...parts.values()].join(' ');
         const site = field === 'siteName' ? spokenSite(text,
-          { location: d.fields.location, past: pastSites([...dives].reverse()) }, getSiteMatcher()) : undefined;
-        const value = site?.siteName ?? fieldSpeech(field,text,d.fields,new Date());
+          { location: shown(d).location, past: pastSites([...dives].reverse()) }, getSiteMatcher()) : undefined;
+        const value = site?.siteName ?? fieldSpeech(field,text,shown(d),new Date());
         if(value===undefined){
           setWords('Couldn’t understand that.');
           setTimeout(drain,1500);
@@ -115,7 +116,7 @@ export function useVoice(commit:(d:Dive,f:FieldId,v:DiveDraft[FieldId],location?
         }
         const item = Array.isArray(value) ? value.at(-1) : value;
         if(item!==undefined) flights.animate({field,value:item,wordIds:['edit'],phraseId:'edit'} as FieldPatch,
-          d.fields,{...d.fields,[field]:value});
+          shown(d),{...shown(d),[field]:value});
         commit(d,field,value,site?.location,site?.suggestions);
         setTimeout(drain,reduced?300:1250);
       } catch { fail(); }

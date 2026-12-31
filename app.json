@@ -10,6 +10,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.dingyuchen.bloop",
       "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "bloop uses Bluetooth to download dives from your dive computer.",
+        "UIBackgroundModes": ["bluetooth-central"],
         "NSMicrophoneUsageDescription": "bloop listens while you describe a dive so it can fill in your log.",
         "NSSpeechRecognitionUsageDescription": "bloop turns your spoken dive notes into text on this device."
       }

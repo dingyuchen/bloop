@@ -1,3 +1,5 @@
+import { Preview } from '../profile/Preview';
+import { share } from '../logbook/share';
 import { pendingSites, type Suggestions } from '../sites/mention';
 import { router, useLocalSearchParams } from 'expo-router';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -13,7 +15,7 @@ import { applyEdit, type Edit, ordered, saveTokens } from '../logbook/book';
 import { IndexSheet } from '../logbook/IndexSheet';
 import { useFlights } from '../capture/useFlights';
 import { useVoice } from '../logbook/voice';
-import { diveDay } from '../storage/row';
+import { diveDay, shown } from '../storage/row';
 import { deleteDive, saveDive, useDives } from '../storage';
 import { colors } from '../theme';
 
@@ -40,7 +42,7 @@ export default function Home(){
   },[data.loading]);
   const [failed,setFailed] = useState(new Set<string>());
   const {width,fontScale} = useWindowDimensions();
-  const {top} = useSafeAreaInsets();
+  const {top,bottom} = useSafeAreaInsets();
   const index = dives.findIndex(d=>d.id===selected);
   const at = index<0 ? count-1 : index;
   const dive = dives[at];
@@ -51,8 +53,12 @@ export default function Home(){
   const [opened,setOpened] = useState({id,captured:data.captured});
   if(opened.id!==id || opened.captured!==data.captured){
     setOpened({id,captured:data.captured});
-    select(opened.id!==id ? id : data.captured);
+    if (id && opened.id!==id) select(id);
+    else if (opened.captured!==data.captured) select(data.captured.id);
   }
+  useEffect(()=>{
+    if (id) router.setParams({id:''});
+  },[id]);
   useEffect(()=>{
     const timer=setTimeout(()=>setUndo(undefined),6000);
     return ()=>clearTimeout(timer);
@@ -130,7 +136,7 @@ export default function Home(){
     }
   });
   const heights=useMemo(()=>{
-    const depths=dives.map(({fields:{maxDepth:m}})=>m ? m.value*(m.unit==='feet'?0.3048:1):0);
+    const depths=dives.map(d=>shown(d).maxDepth).map(m=>m ? m.value*(m.unit==='feet'?0.3048:1):0);
     const factor=100/Math.max(30,...depths);
     return depths.map(depth=>Math.max(7,depth*factor));
   },[dives]);
@@ -138,10 +144,11 @@ export default function Home(){
   const bars=useMemo(()=>heights.map((height,i)=><Bar key={dives[i].id} height={height}/>),[dives,heights]);
   function menu(){
     ActionSheetIOS.showActionSheetWithOptions({
-      options:['Transcript','Delete','Cancel'],destructiveButtonIndex:1,cancelButtonIndex:2,
+      options:['Transcript','Export dive','Delete','Cancel'],destructiveButtonIndex:2,cancelButtonIndex:3,
     },i=>{
       if(i===0) setSheet('transcript');
-      if(i===1) Alert.alert('Delete this dive?', 'This also deletes its transcript.', [
+      if(i===1) share([dive]);
+      if(i===2) Alert.alert('Delete this dive?', dive.computer ? 'This also deletes its transcript and dive computer data.' : 'This also deletes its transcript.', [
         {text:'Cancel',style:'cancel'},
         {text:'Delete',style:'destructive',onPress:()=>{
           void deleteDive(dive.id).then(()=>{
@@ -160,7 +167,9 @@ export default function Home(){
         <Text maxFontSizeMultiplier={1.5} style={link}>All dives</Text>
       </Pressable>
       {dive && <>
-        <Text maxFontSizeMultiplier={1.5} numberOfLines={1} style={{color:colors.muted,flexShrink:1}}>{at+1} of {count}</Text>
+        <Pressable accessibilityRole="button" disabled={voice.busy} onPress={()=>router.push('/stats')}>
+          <Text maxFontSizeMultiplier={1.5} style={link}>Stats</Text>
+        </Pressable>
         <Pressable accessibilityRole="button" disabled={voice.busy} accessibilityLabel="Dive menu" onPress={menu}>
           <Text maxFontSizeMultiplier={1.5} style={link}>•••</Text>
         </Pressable>
@@ -172,20 +181,23 @@ export default function Home(){
       initialScrollIndex={at} initialNumToRender={3} windowSize={5} maxToRenderPerBatch={3}
       keyExtractor={d=>d.id} getItemLayout={(_,i)=>({length:width,offset:i*width,index:i})}
       onScroll={pageScroll} scrollEventThrottle={16}
-      renderItem={({item})=>{
+      renderItem={({item,index})=>{
         const active=item.id===dive.id;
         const date=diveDay(item);
         return <View style={{width}} pointerEvents={voice.busy?'none':'auto'} accessibilityElementsHidden={!active || voice.busy}>
-          <DiveForm ref={active?flights.form:undefined} editable dives={dives} speaking={voice.busy} draft={item.fields}
+          <DiveForm profile={Math.abs(index-at)<=2 && <Preview dive={item} disabled={voice.busy}/>} ref={active?flights.form:undefined} editable dives={dives} speaking={voice.busy} draft={shown(item)} entry={item.fields}
             displayOverrides={{date:date?formatField('date',date)+' '+date.slice(0,4):'Unknown date',...(active?flights.displayOverrides:{})}}
             hiddenFields={active?flights.hiddenFields:undefined} hiddenItems={active?flights.hiddenItems:undefined}
             onPull={()=>{if(!voice.busy)setSheet('index');}}
             voice={(f,k,a)=>voice.begin(item,f,k,a)} release={voice.release}
             suggestions={pendingSites.get(item.id)} onChange={(f,v,l)=>commit(item,f,v,l)}/>
         </View>;
-      }}/> : <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:8}}>
+      }}/> : <View style={{flex:1,alignItems:'center',justifyContent:'center',gap:8,paddingHorizontal:24}}>
         <Text style={{fontSize:23,color:colors.ink,fontWeight:'600'}}>{data.loading?'Loading dives…':'No dives yet'}</Text>
         {!data.loading && <Text style={{color:colors.meta,fontSize:17}}>Describe your first dive out loud.</Text>}
+        {!data.loading && <Pressable accessibilityRole="button" onPress={()=>router.push('/import')}>
+          <Text maxFontSizeMultiplier={1.5} style={{...link,textAlign:'center'}}>Import from dive computer</Text>
+        </Pressable>}
       </View>}
     {voice.layer}
     <Animated.View pointerEvents={voice.busy?'none':'auto'} accessibilityElementsHidden={voice.busy}
@@ -198,9 +210,12 @@ export default function Home(){
         </Animated.ScrollView>
         <Animated.View pointerEvents="none" style={[marker,{position:'absolute',left:anchor-2.5,width:5,borderRadius:3,
           backgroundColor:'white'}]}/>
-        <Text pointerEvents="none" numberOfLines={1} style={{position:'absolute',bottom:37,left:24,right:24,color:'white'}}>
-          {dive.fields.location}
-        </Text>
+        <View pointerEvents="none" style={{position:'absolute',bottom:Math.max(37,bottom),left:24,right:24,flexDirection:'row',gap:10}}>
+          {!!shown(dive).location && <Text maxFontSizeMultiplier={1.5} numberOfLines={1} style={{flexShrink:1,fontSize:15,color:'white'}}>
+            {shown(dive).location}
+          </Text>}
+          <Text maxFontSizeMultiplier={1.5} style={{fontSize:15,color:'white',opacity:0.75}}>{at+1} of {count}</Text>
+        </View>
       </>}
       <View style={{position:'absolute',top:46,left:12,right:20,flexDirection:'row-reverse',gap:8,alignItems:'center'}}>
       <Pressable accessibilityRole="button" accessibilityLabel="Log a dive" onPress={()=>router.push('/capture')}

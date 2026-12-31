@@ -29,6 +29,11 @@ export default function Layout() {
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false, title: 'Logbook' }} />
+        {/* Swiping back from anywhere would close the profile while scrubbing. The edge still works. */}
+        <Stack.Screen name="profile/[id]" options={{ headerShown: false, fullScreenGestureEnabled: false }} />
+        <Stack.Screen name="stats" options={{ headerShown: false }} />
+        <Stack.Screen name="trip/[id]" options={{ headerShown: false }} />
+        <Stack.Screen name="import" options={{ title: "Dive computer" }} />
         <Stack.Screen name="capture" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="dive/[id]" options={{ title: 'Dive' }} />
       </Stack>
