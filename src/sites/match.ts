@@ -592,3 +592,29 @@ export function createSiteMatcher(sites: DiveSite[]): SiteMatcher {
     }
   };
 }
+
+export function positionLookup(sites: DiveSite[]) {
+  const names = new Map<string, DiveSite[]>();
+  const known = new Set<string>();
+  const places = new Map<DiveSite, string[]>();
+  for (const site of sites) {
+    const parts = [site.country, site.area, ...site.places].map(p => clean(p || '')).filter(Boolean);
+    places.set(site, parts);
+    for (const part of parts) known.add(part);
+    for (const name of new Set([site.name, ...site.aliases].map(clean))) {
+      if (!name) continue;
+      if (!names.has(name)) names.set(name, []);
+      names.get(name)!.push(site);
+    }
+  }
+  // The Red Sea governorate tag also names the wider diving region.
+  known.delete(clean('Red Sea'));
+  return (name: string, place?: string | null) => {
+    const parts = place?.split(',').map(clean).filter(p => known.has(p)) ?? [];
+    if (!parts.length) return;
+    const matches = names.get(clean(name))?.filter(s => parts.every(p => places.get(s)!.includes(p)));
+    if (matches?.length !== 1) return;
+    const {id, latitude, longitude} = matches[0];
+    if (latitude != null && longitude != null) return {id, latitude, longitude};
+  };
+}

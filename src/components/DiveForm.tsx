@@ -15,12 +15,14 @@ export type DiveFormHandle = {
   scrollAbove(field: FieldId, windowY: number): Promise<void>;
 };
 export type DiveFormProps = {
+  profile?: React.ReactNode;
   dives?: Dive[];
   speaking?: boolean;
   onPull?(): void;
   voice?(field: FieldId, keyboard: () => void, handsFree: boolean): void;
   release?(): void;
   draft: DiveDraft;
+  entry?: DiveDraft;
   editable: boolean;
   suggestions?: Suggestions;
   onChange(field: FieldId, value: DiveDraft[FieldId], location?: string): void;
@@ -51,7 +53,7 @@ const metrics: FieldId[] = [
 const meta: FieldId[] = ['date', 'startTime', 'location'];
 
 export function DiveForm({
-  dives, draft, suggestions, onPull, voice, release, speaking,
+  profile, dives, draft, entry=draft, suggestions, onPull, voice, release, speaking,
   editable,
   onChange,
   onBeginEdit,
@@ -282,6 +284,7 @@ export function DiveForm({
           }} />
         </>}
         <View style={{ flexDirection: voice && scale > 1.1 ? 'column' : 'row', marginTop: 2 }}>{meta.map(slot)}</View>
+        {profile}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>{metrics.map(slot)}</View>
         <View style={{ flexDirection: voice && scale > 1.1 ? 'column' : 'row' }}>
           {slot('exposureSuit')}
@@ -297,7 +300,9 @@ export function DiveForm({
           value={draft[editing]}
           close={() => setEditing(undefined)}
           apply={(value, location) => {
-            onChange(editing, value, location);
+            // Leaving the computer's value as it was does not make it the diver's own.
+            if (entry[editing]!=null || (value!=null && JSON.stringify(value)!==JSON.stringify(draft[editing])))
+              onChange(editing, value, location);
             setEditing(undefined);
           }}
         />

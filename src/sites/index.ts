@@ -1,6 +1,7 @@
+import { shown } from '../storage/row.ts';
 import type { Dive } from '../capture/contracts';
 import type { SiteContext, SiteMatcher } from './contracts';
-import { createSiteMatcher } from './match.ts';
+import { createSiteMatcher, positionLookup } from './match.ts';
 
 let shared: SiteMatcher | null | undefined;
 export function getSiteMatcher() {
@@ -18,7 +19,8 @@ export function getSiteMatcher() {
 export function pastSites(dives: Dive[]) {
   const past: SiteContext['past'] = [];
   const seen = new Set<string>();
-  for (const { fields } of dives) {
+  for (const dive of dives) {
+    const fields=shown(dive);
     const siteName = fields.siteName?.trim();
     const location = fields.location?.trim();
     const key = JSON.stringify([siteName, location || '']).toLowerCase();
@@ -28,4 +30,10 @@ export function pastSites(dives: Dive[]) {
     if (past.length === 200) break;
   }
   return past;
+}
+
+let lookup: ReturnType<typeof positionLookup> | undefined;
+export function sitePosition(name: string, location?: string | null) {
+  lookup ??= positionLookup(require('./sites.json'));
+  return lookup(name, location);
 }

@@ -49,3 +49,14 @@ Fresh random sample of 60 without replacement, visual label review. No definite 
 Run `node scripts/sites/coverage.mjs`. Both sets were written before their respective first checks. The original benchmark improved from 129/161 to 161/161. The 100 further targets in benchmark2 improved from 50 to 97. Combined coverage is 258/261 (98.9%). The remaining targets are USS Arizona and USS Utah in the United States and King Kong in Thailand. Memorial wrecks were not added on location evidence alone.
 
 The metric is a country-restricted substring search on names and aliases after ASCII punctuation removal. It can overcount shared names or combined sites and miss spelling variants. For example, the Philippines Cathedral match is at Pescador Island. The Jetty matches Padang Bai. Nearby spellings with different coordinates and sites named in different scripts can still duplicate. Area boxes and offshore country estimates are approximate.
+
+## Offline coastlines
+
+[Global Self-consistent Hierarchical High-resolution Geography (GSHHG) 2.3.7](https://www.soest.hawaii.edu/pwessel/gshhg/), Paul Wessel and Walter H. F. Smith, University of Hawaii and NOAA. Distributed under [LGPL v3 or later](https://www.gnu.org/licenses/lgpl-3.0.html). See [the distribution notice](../map/LICENSE.TXT).
+
+The bundled data is clipped, simplified, quantized and delta encoded by
+`scripts/build-coast.mjs`. The full resolution shoreline supplies half-degree
+cells within two degrees of catalogue sites, including empty sea cells, and
+10-degree cells worldwide. Simplification tolerances are 0.0006° near sites,
+0.003° in surrounding cells and 0.006° worldwide. World coordinates are
+rounded to 0.002°. Run `node src/map/coverage.mjs` to check layer selection. These maps are for logging only.

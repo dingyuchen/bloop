@@ -84,3 +84,12 @@ test('equal dates sort by creation then id without mutating input',()=>{
   assert.deepEqual(ordered(rows).map(d=>d.id),['c','a','b']);
   assert.equal(rows[0].id,'b');
 });
+
+test('undated dives group together but separate from dated dives on either side',()=>{
+  const unknown={...dive(2),createdAt:'',fields:{location:'Bali'}};
+  assert.deepEqual(trips([dive(1),unknown,{...unknown,id:'3'},dive(4)]).map(g=>g.length),[1,2,1]);
+});
+
+test('blank locations cannot group dives',()=>{
+  assert.equal(trips([dive(1,'  '),dive(2,'  ')]).length,2);
+});

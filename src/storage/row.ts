@@ -3,14 +3,23 @@ import type { Dive } from '../capture/contracts';
 import { units, types } from '../components/fields.ts';
 import { localDate } from '../capture/extraction/align.ts';
 
-type DiveTime = Pick<Dive, 'createdAt' | 'fields'>;
+type DiveTime = Pick<Dive, 'createdAt' | 'fields' | 'computer'>;
+
+export function shown({computer,fields}: Pick<Dive,'computer'|'fields'>) {
+  if (!computer) return fields;
+  const result={...computer};
+  for (const [key,value] of Object.entries(fields)) {
+    if (value!=null) Object.assign(result,{[key]:value});
+  }
+  return result;
+}
 
 export function diveDay(dive: DiveTime) {
-  return dive.fields.date ?? (dive.createdAt ? localDate(new Date(dive.createdAt)) : '');
+  return shown(dive).date ?? (dive.createdAt ? localDate(new Date(dive.createdAt)) : '');
 }
 
 export function sortKey(dive: DiveTime) {
-  return diveDay(dive) + 'T' + (dive.fields.startTime ?? '00:00');
+  return diveDay(dive) + 'T' + (shown(dive).startTime ?? '00:00');
 }
 
 function timestamp(value:unknown) {

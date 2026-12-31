@@ -47,7 +47,10 @@ export type Dive = {
   /** ISO timestamps */
   createdAt: string;
   updatedAt: string;
+  /** Only what the diver said or typed. Import never writes here. */
   fields: DiveDraft;
+  /** What dive computers recorded, derived from the recordings table and never saved with the dive. */
+  computer?: DiveDraft;
   transcript: string;
 };
 
